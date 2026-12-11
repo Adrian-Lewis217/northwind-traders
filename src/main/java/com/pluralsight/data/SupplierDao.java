@@ -3,10 +3,12 @@ package com.pluralsight.data;
 import com.pluralsight.models.Supplier;
 
 import javax.sql.DataSource;
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 public class SupplierDao {
@@ -16,8 +18,8 @@ public class SupplierDao {
         this.dataSource = dataSource;
     }
 
-    public Supplier getById(int supplierId){
-        Supplier supplier = null;
+    public List<Supplier> getById(int supplierId){
+        List<Supplier> suppliers = new ArrayList<>();
 
         // SQL Query
         String sql = "Select SupplierID, CompanyName, ContactName,Country From suppliers WHERE SupplierID = ?";
@@ -30,10 +32,10 @@ public class SupplierDao {
 
             try (ResultSet result = statement.executeQuery()){
                 while(result.next()) {
-                    supplier = new Supplier(result.getInt(supplierId),
+                    suppliers.add(new Supplier(result.getInt(supplierId),
                             result.getString("CompanyName"),
                             result.getString("ContactName"),
-                            result.getString("Country"));
+                            result.getString("Country")));
                 }
 
             }
@@ -41,6 +43,6 @@ public class SupplierDao {
             System.out.println("getById failed: " + e.getMessage());
         }
 
-        return supplier;
+        return suppliers;
     }
 }
