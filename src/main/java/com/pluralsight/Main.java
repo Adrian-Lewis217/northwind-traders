@@ -30,9 +30,9 @@ public class Main {
 
         for (Supplier supplier : found) {
             System.out.println(supplier.getSupplierID() + " ," +
-                    supplier.getCompanyName()) + " ," +
+                    supplier.getCompanyName() + " ," +
                     supplier.getContactName() + " ," +
-                    supplier.getCountry();
+                    supplier.getCountry());
         }
 
 
